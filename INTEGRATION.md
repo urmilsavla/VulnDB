@@ -6,7 +6,7 @@ How to call the VulnDB microservice from another application (e.g. **VulnPrint**
 
 ## 1. Overview
 
-VulnDB is a read-only HTTP microservice exposing **315+** vulnerability records over a JSON REST API. Any consumer (Spring Boot, Node, Python, etc.) calls it over plain HTTP — no authentication, no SDK, no schema sharing required.
+VulnDB is a read-only HTTP microservice exposing **545+** vulnerability records over a JSON REST API. Any consumer (Spring Boot, Node, Python, etc.) calls it over plain HTTP — no authentication, no SDK, no schema sharing required.
 
 - **Base URL (host network):** `http://localhost:8000`
 - **Base URL (Docker network):** `http://vulndb_app:8000`
@@ -78,15 +78,15 @@ Apply to `/api/vulns` and `/api/search`:
 
 ```json
 {
-  "total": 315,
+  "total": 545,
   "by_category": [
-    {"slug": "web",              "name": "Web",                "count": 140},
-    {"slug": "api",              "name": "API",                "count": 53},
-    {"slug": "mobile",           "name": "Mobile",             "count": 58},
-    {"slug": "cloud",            "name": "Cloud & Containers", "count": 22},
-    {"slug": "active-directory", "name": "Active Directory",   "count": 21},
-    {"slug": "llm",              "name": "LLM / AI",           "count": 11},
-    {"slug": "network",          "name": "Network/Infra",      "count": 10}
+    {"slug": "web",              "name": "Web",                "count": 180},
+    {"slug": "api",              "name": "API",                "count": 103},
+    {"slug": "mobile",           "name": "Mobile",             "count": 88},
+    {"slug": "network",          "name": "Network/Infra",      "count": 50},
+    {"slug": "cloud",            "name": "Cloud & Containers", "count": 42},
+    {"slug": "llm",              "name": "LLM / AI",           "count": 41},
+    {"slug": "active-directory", "name": "Active Directory",   "count": 41}
   ],
   "by_severity": [
     {"severity": "Critical",      "count": 61},
@@ -178,7 +178,36 @@ Filter values that don't match any record return an empty `data: []` with `total
 
 ## 5. Spring Boot Integration (VulnPrint)
 
-### 5.1 Configuration
+### 5.1 Dependencies
+
+If you encounter `java: package org.springframework.security.crypto.bcrypt does not exist`, you are missing the Spring Security Crypto dependency. Ensure your `pom.xml` (Maven) or `build.gradle` (Gradle) includes the following:
+
+**Maven:**
+```xml
+<dependencies>
+    <!-- Core Web Support -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    
+    <!-- Required for BCrypt and other crypto utilities -->
+    <dependency>
+        <groupId>org.springframework.security</groupId>
+        <artifactId>spring-security-crypto</artifactId>
+    </dependency>
+</dependencies>
+```
+
+**Gradle:**
+```gradle
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.security:spring-security-crypto'
+}
+```
+
+### 5.2 Configuration
 
 ```yaml
 # application.yml
@@ -187,7 +216,7 @@ vulndb:
   timeout-ms: 3000
 ```
 
-### 5.2 DTO
+### 5.3 DTO
 
 Map only the fields you actually use. Jackson will ignore the rest by default.
 
@@ -231,7 +260,7 @@ public Jackson2ObjectMapperBuilderCustomizer snakeCase() {
 
 Otherwise, annotate each field with `@JsonProperty("snake_name")`.
 
-### 5.3 Client (RestClient — Spring Boot 3.2+)
+### 5.4 Client (RestClient — Spring Boot 3.2+)
 
 ```java
 package com.vulnprint.vulndb;
@@ -284,7 +313,7 @@ public class VulnDbClient {
 }
 ```
 
-### 5.4 Use cases inside VulnPrint
+### 5.5 Use cases inside VulnPrint
 
 ```java
 // Enrich a scanner finding by CWE
@@ -298,7 +327,7 @@ Vulnerability v = vulnDb.getBySlug("xss-reflected");
 v.references().forEach(pdf::addLink);
 ```
 
-### 5.5 Caching
+### 5.6 Caching
 
 Vulnerability content rarely changes. Cache aggressively:
 
@@ -307,7 +336,7 @@ Vulnerability content rarely changes. Cache aggressively:
 public Vulnerability getBySlug(String slug) { ... }
 ```
 
-Spring Boot's `CaffeineCacheManager` with a 1-hour TTL is plenty. A full warm-cache against all 315 entries is one `/api/vulns?page_size=100` request paginated three times.
+Spring Boot's `CaffeineCacheManager` with a 1-hour TTL is plenty. A full warm-cache against all 545 entries is one `/api/vulns?page_size=100` request paginated six times.
 
 ---
 

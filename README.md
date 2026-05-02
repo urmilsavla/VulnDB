@@ -1,6 +1,6 @@
 # VulnDB
 
-A self-contained vulnerability reference microservice. Exposes **315+** curated security vulnerability records over a JSON HTTP API and a single-page UI on port **8000**.
+A self-contained vulnerability reference microservice. Exposes **545+** curated security vulnerability records over a JSON HTTP API and a single-page UI on port **8000**.
 
 Built to be consumed by sibling services (vulnerability scanners, report generators, ticketing integrations) for enriching findings with structured descriptions, impact analysis, mitigations, CWE/OWASP mappings, and concrete attacker scenarios.
 
@@ -8,7 +8,7 @@ Built to be consumed by sibling services (vulnerability scanners, report generat
 
 ## What's inside
 
-- **315+ vulnerability entries** across 7 categories (Web, API, Mobile, Cloud & Containers, Active Directory, LLM/AI, Network/Infra)
+- **545+ vulnerability entries** across 7 categories (Web, API, Mobile, Cloud & Containers, Active Directory, LLM/AI, Network/Infra)
 - **Full OWASP Top 10 coverage** — Web (2021), API (2023), Mobile (2024), LLM (2025)
 - **Foundational classics** (XSS variants, SQLi family, CSRF, SSRF, XXE, IDOR, deserialization) **and** advanced topics (Kerberoasting, Golden Ticket, ADCS ESC1/ESC8, prompt injection, container escape, JWT algorithm confusion)
 - **Subtype hierarchy** — parent vulns (e.g. `sqli`, `xss`) with child variants (`sqli-stacked-queries`, `xss-reflected`, etc.)
@@ -111,7 +111,7 @@ The `slug` field is the stable public identifier — never rename an existing sl
         │   └── index.html      # single-page UI
         └── seed/
             ├── seeder.py       # idempotent loader
-            └── data/           # 14 vulnerability data files (315+ entries)
+            └── data/           # 14 vulnerability data files (545+ entries)
 ```
 
 ---
@@ -120,6 +120,17 @@ The `slug` field is the stable public identifier — never rename an existing sl
 
 - **[INTEGRATION.md](INTEGRATION.md)** — How external services consume the VulnDB API. Includes Spring Boot `RestClient` examples, full endpoint reference with sample responses, Docker networking options, and caching recommendations.
 - **[HANDOVER.md](HANDOVER.md)** — Complete maintainer reference. Data model, seeder mechanics, slug rules, parent/child pattern, common errors and their fixes, style guide for new entries, current coverage gaps.
+
+---
+
+## Common Issues / Troubleshooting
+
+### Java: `package org.springframework.security.crypto.bcrypt does not exist`
+If you hit this compiler error in your consumer application, you are missing the `spring-security-crypto` dependency. 
+- **Maven:** Add `<dependency><groupId>org.springframework.security</groupId><artifactId>spring-security-crypto</artifactId></dependency>` to your `pom.xml`.
+- **Gradle:** Add `implementation 'org.springframework.security:spring-security-crypto'` to your `build.gradle`.
+
+Refer to **[INTEGRATION.md](INTEGRATION.md#51-dependencies)** for more details.
 
 ---
 

@@ -6,7 +6,7 @@
 
 ## 1. What this project is
 
-A self-contained vulnerability reference microservice. It exposes **315+** curated security vulnerability records over a JSON HTTP API and a single-page dark-themed UI, all on **port 8000**. It is consumed by sibling services (VulnPrint, RepGen) for things like enriching scanner findings and generating report content.
+A self-contained vulnerability reference microservice. It exposes **545+** curated security vulnerability records over a JSON HTTP API and a single-page dark-themed UI, all on **port 8000**. It is consumed by sibling services (VulnPrint, RepGen) for things like enriching scanner findings and generating report content.
 
 It is **read-only** for consumers. There is **no auth, no admin UI, no write API**. New vulnerabilities are added by editing Python seed files and restarting the container — that is the entire authoring workflow.
 
@@ -340,10 +340,10 @@ The UI calls these same endpoints — there is no separate API for the UI.
 
 ## 12. Current state (snapshot)
 
-- **315 entries** total (verify with `curl -s http://localhost:8000/api/stats`)
+- **545 entries** total (verify with `curl -s http://localhost:8000/api/stats`)
 - **7 categories**
 - Severity mix: ~61 Critical, ~159 High, ~85 Medium, ~10 Low, 0 Informational
-- Per-category counts: Web 140, Mobile 58, API 53, Cloud 22, AD 21, LLM 11, Network 10
+- Per-category counts: Web 180, API 103, Mobile 88, Network 50, Cloud 42, LLM 41, AD 41
 
 ### Current coverage gaps (good places to expand)
 

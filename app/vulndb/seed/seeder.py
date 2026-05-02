@@ -22,12 +22,23 @@ from .data.llm import VULNERABILITIES as LLM_VULNS
 from .data.web_extended import VULNERABILITIES as WEB_EXTENDED_VULNS
 from .data.web_extended2 import WEB_EXTENDED2_VULNS
 from .data.web_extended3 import WEB_EXTENDED3_VULNS
+from .data.web_extended4 import WEB_EXTENDED4_VULNS
+from .data.extended_vulns_new import WEB_EXTENDED4_VULNS as WEB_EXTENDED5_VULNS, API_EXTENDED4_VULNS as API_EXTENDED5_VULNS
 from .data.api_extended import API_EXTENDED_VULNS
 from .data.api_extended2 import API_EXTENDED2_VULNS
+from .data.api_extended3 import API_EXTENDED3_VULNS
+from .data.api_extended4 import API_EXTENDED4_VULNS
 from .data.mobile_extended import MOBILE_EXTENDED_VULNS
 from .data.mobile_extended2 import MOBILE_EXTENDED2_VULNS
+from .data.mobile_extended3 import MOBILE_EXTENDED3_VULNS
 from .data.cloud import CLOUD_VULNS
+from .data.cloud_extended import CLOUD_EXTENDED_VULNS
 from .data.active_directory import AD_VULNS
+from .data.active_directory_extended import AD_EXTENDED_VULNS
+from .data.network_extended import NETWORK_EXTENDED_VULNS
+from .data.network_extended2 import NETWORK_EXTENDED2_VULNS
+from .data.llm_extended import LLM_EXTENDED_VULNS
+from .data.llm_extended2 import LLM_EXTENDED2_VULNS
 
 CATEGORIES = [
     {"slug": "web",              "name": "Web",                "description": "Web application vulnerabilities"},
@@ -40,11 +51,12 @@ CATEGORIES = [
 ]
 
 ALL_VULNS = (
-    WEB_VULNS + WEB_EXTENDED_VULNS + WEB_EXTENDED2_VULNS + WEB_EXTENDED3_VULNS
-    + API_VULNS + API_EXTENDED_VULNS + API_EXTENDED2_VULNS
-    + MOBILE_VULNS + MOBILE_EXTENDED_VULNS + MOBILE_EXTENDED2_VULNS
-    + NETWORK_VULNS + LLM_VULNS
-    + CLOUD_VULNS + AD_VULNS
+    WEB_VULNS + WEB_EXTENDED_VULNS + WEB_EXTENDED2_VULNS + WEB_EXTENDED3_VULNS + WEB_EXTENDED4_VULNS + WEB_EXTENDED5_VULNS
+    + API_VULNS + API_EXTENDED_VULNS + API_EXTENDED2_VULNS + API_EXTENDED3_VULNS + API_EXTENDED4_VULNS + API_EXTENDED5_VULNS
+    + MOBILE_VULNS + MOBILE_EXTENDED_VULNS + MOBILE_EXTENDED2_VULNS + MOBILE_EXTENDED3_VULNS
+    + NETWORK_VULNS + NETWORK_EXTENDED_VULNS + NETWORK_EXTENDED2_VULNS
+    + LLM_VULNS + LLM_EXTENDED_VULNS + LLM_EXTENDED2_VULNS
+    + CLOUD_VULNS + CLOUD_EXTENDED_VULNS + AD_VULNS + AD_EXTENDED_VULNS
 )
 
 
